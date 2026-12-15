@@ -12,6 +12,8 @@ import { NotFoundComponent } from '@/components/samplesheet-not-found-component'
 import { getRunSamplesheetOptions, getRunSamplesheetQueryKey, postRunSamplesheetMutation } from '@/client/@tanstack/react-query.gen'
 import { ErrorState } from '@/components/error-state'
 import { FullscreenSpinner } from '@/components/spinner'
+import { classifyError } from '@/lib/error-utils'
+import { ApiError } from '@/lib/api-error'
 import { toastSamplesheetUploadError } from '@/lib/samplesheet-upload'
 import { highlightMatch } from '@/lib/utils'
 
@@ -85,6 +87,21 @@ function RouteComponent() {
   // Show not found component for 204 status or when no data (missing samplesheet is expected)
   if (isError && ((error as any).response?.status === 404 || (error as any).response?.status === 204)) {
     return <NotFoundComponent />
+  }
+
+  // The stored samplesheet exists but can't be parsed: the API explains why
+  // in a 422, so show that reason under a title that fits this page.
+  if (isError && error instanceof ApiError && error.status === 422) {
+    return (
+      <ErrorState
+        error={error}
+        friendly={{
+          ...classifyError(error),
+          title: "This samplesheet can't be displayed",
+        }}
+        onRetry={() => { void refetch() }}
+      />
+    )
   }
 
   // Any other error: surface via ErrorState with retry
