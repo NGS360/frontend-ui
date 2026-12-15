@@ -16,6 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { FileBrowserDialog } from '@/components/file-browser';
 import { FullscreenSpinner } from '@/components/spinner'
 import { toastApiError } from '@/lib/error-utils'
+import { toastSamplesheetUploadError } from '@/lib/samplesheet-upload'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -111,7 +112,7 @@ function RouteComponent() {
     },
     onError: (uploadError) => {
       console.error(uploadError);
-      toastApiError(uploadError, 'Failed to upload file');
+      toastSamplesheetUploadError(uploadError);
     }
   })
 
