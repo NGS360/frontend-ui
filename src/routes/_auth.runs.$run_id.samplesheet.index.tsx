@@ -12,7 +12,7 @@ import { NotFoundComponent } from '@/components/samplesheet-not-found-component'
 import { getRunSamplesheetOptions, getRunSamplesheetQueryKey, postRunSamplesheetMutation } from '@/client/@tanstack/react-query.gen'
 import { ErrorState } from '@/components/error-state'
 import { FullscreenSpinner } from '@/components/spinner'
-import { toastApiError } from '@/lib/error-utils'
+import { toastSamplesheetUploadError } from '@/lib/samplesheet-upload'
 import { highlightMatch } from '@/lib/utils'
 
 export const Route = createFileRoute('/_auth/runs/$run_id/samplesheet/')({
@@ -57,7 +57,7 @@ function RouteComponent() {
     },
     onError: (uploadError) => {
       console.error(uploadError);
-      toastApiError(uploadError, 'Failed to upload samplesheet');
+      toastSamplesheetUploadError(uploadError);
     }
   })
 
