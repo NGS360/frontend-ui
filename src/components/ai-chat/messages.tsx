@@ -8,6 +8,7 @@ import { toolLabel } from '@/components/ai-chat/tool-label'
 import { ContainedSpinner } from '@/components/spinner'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { chatErrorMessage } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 
 /**
@@ -180,8 +181,8 @@ export function AiChatMessages({
                 />
               )}
               {error && (
-                <div className="flex items-center gap-2 self-start text-sm text-destructive">
-                  <span>Something went wrong.</span>
+                <div className="flex flex-wrap items-center gap-2 self-start text-sm text-destructive">
+                  <span>{chatErrorMessage(error)}</span>
                   <Button
                     id="ai-chat-retry"
                     variant="outline"

@@ -2,6 +2,7 @@ import { HttpChatTransport, parseJsonEventStream } from 'ai'
 import { z } from 'zod'
 import { client } from '../client/client.gen'
 import { fetchWithAuth } from './auth-fetch'
+import { frameErrorText } from './chat-error'
 import type { UIMessageChunk } from 'ai'
 import type { ChatFrameEnvelope } from '../client/types.gen'
 import type { Ngs360UIMessage } from './chat-protocol'
@@ -95,7 +96,7 @@ function frameMapper() {
           return
         case 'error':
           closeText(emit)
-          emit({ type: 'error', errorText: frame.message })
+          emit({ type: 'error', errorText: frameErrorText(frame.message) })
       }
     },
     /** A dropped connection ends the body without a done or error frame. */
